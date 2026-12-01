@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Performance Predictor</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #142b4a;
+            color: white;
+            padding: 22px 8%;
+        }
+
+        header h1 {
+            font-size: 24px;
+        }
+
+        header p {
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .intro {
+            margin-bottom: 25px;
+        }
+
+        .intro h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .intro p {
+            color: #64748b;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+
+        .card h3 {
+            margin-bottom: 20px;
+            color: #142b4a;
+        }
+
+        form p {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin-bottom: 18px;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 14px;
+            background: white;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .helptext {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        ul.errorlist {
+            color: #dc2626;
+            font-size: 13px;
+            list-style: none;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .result {
+            border-left: 5px solid #16a34a;
+        }
+
+        .grade {
+            font-size: 55px;
+            font-weight: bold;
+            color: #16a34a;
+            margin: 10px 0;
+        }
+
+        .probability {
+            margin-top: 18px;
+        }
+
+        .probability-row {
+            margin-bottom: 15px;
+        }
+
+        .probability-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        .progress {
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: #2563eb;
+            border-radius: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (min-width: 700px) {
+            form {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 0 25px;
+            }
+
+            form p {
+                margin-bottom: 18px;
+            }
+
+            form button {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 20px;
+            }
+
+            .intro h2 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>StudentPredict</h1>
+    <p>Student Academic Performance Prediction System</p>
+</header>
+
+<div class="container">
+
+    <section class="intro">
+        <h2>Predict Student Performance</h2>
+        <p>
+            Enter the student's academic and background information
+            to generate a predicted academic grade.
+        </p>
+    </section>
+
+    {% if prediction_result %}
+    <section class="card result">
+
+        <h3>Prediction Result</h3>
+
+        <p>Predicted Academic Grade</p>
+
+        <div class="grade">
+            {{ prediction_result.grade }}
+        </div>
+
+        <p>
+            Prediction confidence:
+            <strong>{{ prediction_result.confidence }}%</strong>
+        </p>
+
+        <div class="probability">
+            <h3>Grade Probability Breakdown</h3>
+
+            {% for item in probabilities %}
+            <div class="probability-row">
+
+                <div class="probability-info">
+                    <strong>Grade {{ item.grade }}</strong>
+                    <span>{{ item.percentage }}%</span>
+                </div>
+
+                <div class="progress">
+                    <div class="progress-bar"
+                         style="width: {{ item.percentage }}%;">
+                    </div>
+                </div>
+
+            </div>
+            {% endfor %}
+
+        </div>
+
+    </section>
+    {% endif %}
+
+    <section class="card">
+
+        <h3>Student Information</h3>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">
+                Predict Student Performance
+            </button>
+
+        </form>
+
+    </section>
+
+</div>
+
+<footer>
+    StudentPredict | Machine Learning Powered Academic Prediction
+</footer>
+
+</body>
+</html>
