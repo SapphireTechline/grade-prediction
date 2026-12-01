@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-r_b@%i3v%3ja+d7or5wzouv!tc2q_(^0u1yes*zj9ow!3^@i=-
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['grade-prediction-0qby.onrender.com', '.onrender.com', 'localhost', '127.0.0.1']
 
 
 # Application definition
